@@ -1,12 +1,30 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const Welcome = () => {
   const [isVisible, setIsVisible] = useState(true);
 
+  const hideTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(false), 2200);
-    return () => clearTimeout(timer);
+    const startWelcome = () => {
+      setIsVisible(true);
+      window.dispatchEvent(new CustomEvent("audio:welcome"));
+      if (hideTimerRef.current) {
+        window.clearTimeout(hideTimerRef.current);
+      }
+      hideTimerRef.current = window.setTimeout(() => setIsVisible(false), 2200);
+    };
+
+    startWelcome();
+    window.addEventListener("welcome:show", startWelcome as EventListener);
+
+    return () => {
+      window.removeEventListener("welcome:show", startWelcome as EventListener);
+      if (hideTimerRef.current) {
+        window.clearTimeout(hideTimerRef.current);
+      }
+    };
   }, []);
 
   return (

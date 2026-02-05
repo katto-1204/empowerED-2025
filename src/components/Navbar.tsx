@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect } from "react";
 import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
 
@@ -77,6 +77,12 @@ const Navbar = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               className="flex items-center"
+              onClick={(event) => {
+                event.preventDefault();
+                setIsMobileMenuOpen(false);
+                window.dispatchEvent(new CustomEvent("welcome:show"));
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
             >
               <img
                 src="/assets/CET%20LOGOTYPE.png"
@@ -145,34 +151,51 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu */}
-          <motion.div
-            initial={false}
-            animate={{
-              height: isMobileMenuOpen ? "auto" : 0,
-              opacity: isMobileMenuOpen ? 1 : 0,
-            }}
-            className="md:hidden overflow-hidden"
-          >
-            <div className="py-4 space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href="#cta"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block w-full text-center px-5 py-3 bg-primary text-primary-foreground rounded-full text-sm font-medium"
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-40 md:hidden"
               >
-                Get Involved
-              </a>
-            </div>
-          </motion.div>
+                <div
+                  className="absolute inset-0 bg-background/60 backdrop-blur-xl"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                />
+                <motion.div
+                  initial={{ y: -20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -20, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-4 right-4 top-20 rounded-3xl border border-white/10 bg-background/70 backdrop-blur-2xl shadow-2xl p-6"
+                >
+                  <div className="space-y-4">
+                    {navLinks.map((link, index) => (
+                      <motion.a
+                        key={link.label}
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.05 * index }}
+                        className="block text-lg font-semibold text-foreground/90 hover:text-foreground"
+                      >
+                        {link.label}
+                      </motion.a>
+                    ))}
+                    <a
+                      href="#cta"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="mt-4 block w-full text-center px-5 py-3 bg-primary text-primary-foreground rounded-full text-base font-semibold"
+                    >
+                      Get Involved
+                    </a>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </motion.nav>
 

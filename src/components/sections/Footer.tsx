@@ -49,11 +49,18 @@ const Footer = () => {
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3 text-muted-foreground">
                 <Mail className="w-4 h-4 text-primary" />
-                <span>cetso@university.edu</span>
+                <a
+                  href="https://www.facebook.com/HcdcCetsoOfficial"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  https://www.facebook.com/HcdcCetsoOfficial
+                </a>
               </div>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <MapPin className="w-4 h-4 text-primary" />
-                <span>University Campus, Building A</span>
+                <span>Holy Cross of Davao College Sta.Ana</span>
               </div>
             </div>
           </div>
