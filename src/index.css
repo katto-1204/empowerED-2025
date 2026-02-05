@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* EmpowerED Color System */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 18 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 24 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 18 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Orange Variables */
+    --orange-primary: 18 100% 60%;
+    --orange-bright: 27 100% 63%;
+    --orange-dark: 14 85% 55%;
+    --orange-glow: 18 100% 60%;
+
+    /* Typography */
+    --font-display: 'Montserrat', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    /* Shadows & Glows */
+    --shadow-glow: 0 0 60px hsla(18, 100%, 60%, 0.3);
+    --shadow-glow-sm: 0 0 30px hsla(18, 100%, 60%, 0.2);
+    --shadow-glow-lg: 0 0 100px hsla(18, 100%, 60%, 0.4);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    @apply font-extrabold tracking-tight;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    @apply font-normal;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  /* Orange Glow Effect */
+  .glow-orange {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-orange-sm {
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .glow-orange-lg {
+    box-shadow: var(--shadow-glow-lg);
+  }
+
+  /* Gradient Text */
+  .text-gradient-orange {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Grid Background Pattern */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(to right, hsla(18, 100%, 60%, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsla(18, 100%, 60%, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Animated Gradient Border */
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary))) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* Container Max Width */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-8;
+  }
+
+  /* Noise Texture Overlay */
+  .noise-overlay {
+    position: relative;
+  }
+  
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  /* Magnetic Button */
+  .btn-magnetic {
+    @apply relative overflow-hidden transition-transform duration-300 ease-out;
+  }
+
+  .btn-magnetic:hover {
+    @apply scale-105;
+  }
+
+  /* Timeline Line */
+  .timeline-line {
+    @apply absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary to-transparent;
+  }
+
+  /* Card Hover Glow */
+  .card-hover-glow {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover-glow:hover {
+    @apply shadow-[0_0_40px_hsla(18,100%,60%,0.2)];
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer utilities {
+  /* Animation Delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+}
