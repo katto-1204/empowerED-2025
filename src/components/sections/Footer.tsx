@@ -129,9 +129,10 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            © 2025 EmpowerED by CETSO. All rights reserved.
-          </p>
+          <div className="text-sm text-muted-foreground text-center md:text-left">
+            <p>© 2025 EmpowerED by CETSO. All rights reserved.</p>
+            <p>Designed and Developed by Catherine Arnado</p>
+          </div>
           
           {/* Social Links */}
           <div className="flex items-center gap-4">

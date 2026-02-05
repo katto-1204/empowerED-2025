@@ -12,7 +12,7 @@ const Navbar = () => {
   const backgroundColor = useTransform(
     scrollY,
     [0, 100],
-    ["rgba(10, 10, 10, 0)", "rgba(10, 10, 10, 0.95)"]
+    ["hsla(var(--background), 0.25)", "hsla(var(--background), 0.7)"]
   );
   const backdropBlur = useTransform(
     scrollY,
@@ -65,11 +65,11 @@ const Navbar = () => {
         style={{ backgroundColor, backdropFilter: backdropBlur }}
         className={`fixed top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "left-1/2 -translate-x-1/2 mt-2 w-[92%] max-w-5xl rounded-full border border-border/50"
+            ? "left-1/2 -translate-x-1/2 mt-2 w-[92%] max-w-5xl rounded-full border border-border/40"
             : "left-0 right-0"
         }`}
       >
-        <div className={`container-custom ${isScrolled ? "px-4 md:px-5" : ""}`}>
+        <div className={`container-custom ${isScrolled ? "px-4 md:px-5" : ""} bg-background/30 backdrop-blur-xl ${isScrolled ? "rounded-full" : ""}`}>
           <div className={`flex items-center justify-between ${isScrolled ? "h-14 md:h-16" : "h-16 md:h-20"}`}>
             {/* Logo */}
             <motion.a
@@ -79,9 +79,14 @@ const Navbar = () => {
               className="flex items-center"
             >
               <img
+                src="/assets/CET%20LOGOTYPE.png"
+                alt="EmpowerED by CET"
+                className="h-14 sm:h-16 md:h-40 lg:h-50 w-auto dark:hidden"
+              />
+              <img
                 src="/assets/wCET%20LOGOTYPE.png"
                 alt="EmpowerED by CET"
-                className="h-16 sm:h-24 md:h-40 lg:h-50 w-auto"
+                className="h-14 sm:h-16 md:h-40 lg:h-50 w-auto hidden dark:block"
               />
             </motion.a>
 

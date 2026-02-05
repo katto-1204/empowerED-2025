@@ -1,73 +1,42 @@
-# Welcome to your Lovable project
+# EmpowerED Advocacy Campaign
 
-## Project info
+EmpowerED is a student-led advocacy initiative by CETSO that inspires the next generation of innovators through immersive activities, collaboration, and community engagement. The campaign brings together the College of Engineering and Technology organizations to create a unified experience that highlights technology’s role in education, leadership, and social impact.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Vision
+Empower students to explore technology, collaborate across disciplines, and build pathways toward future innovation.
 
-## How can I edit this code?
+## Objectives
+- Spark curiosity in technology through engaging, hands-on activities.
+- Deliver skill-building experiences that are accessible and fun.
+- Strengthen collaboration among CETSO member organizations.
+- Provide meaningful resources and guidance on tech careers.
+- Increase community awareness of CETSO and its initiatives.
 
-There are several ways of editing your application.
+## Target Beneficiaries
+- Curious students discovering tech for the first time
+- Skill seekers looking to build practical abilities
+- Future innovators exploring tech pathways
+- CETSO member organizations and their communities
 
-**Use Lovable**
+## Activities & Events
+From challenges and creative showcases to information sessions and social engagement, EmpowerED features a series of bold, interactive experiences that encourage learning and participation.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## CETSO Organizations
+- GEES (Guild of Electronics Engineering Students)
+- ACES (Alliance of Computer Engineering Students)
+- LISCO (Library Information Science Organization)
+- ITS (Information Technology Society)
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
+## Project Stack
 - Vite
-- TypeScript
-- React
-- shadcn-ui
+- React + TypeScript
 - Tailwind CSS
+- shadcn/ui
+- Framer Motion
 
-## How can I deploy this project?
+## Local Development
+1. Install dependencies: npm install
+2. Start dev server: npm run dev
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Assets
+The advocacy brief is included at public/assets/EmpowerED-Advocacy-Campaign.pdf.

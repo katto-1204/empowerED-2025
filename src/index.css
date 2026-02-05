@@ -5,6 +5,54 @@
 @layer base {
   :root {
     /* EmpowerED Color System */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 18 100% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 24 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 18 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Orange Variables */
+    --orange-primary: 18 100% 60%;
+    --orange-bright: 27 100% 63%;
+    --orange-dark: 14 85% 55%;
+    --orange-glow: 18 100% 60%;
+
+    /* Typography */
+    --font-display: 'Montserrat', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    /* Shadows & Glows */
+    --shadow-glow: 0 0 60px hsla(18, 100%, 60%, 0.3);
+    --shadow-glow-sm: 0 0 30px hsla(18, 100%, 60%, 0.2);
+    --shadow-glow-lg: 0 0 100px hsla(18, 100%, 60%, 0.4);
+  }
+
+  .dark {
     --background: 0 0% 4%;
     --foreground: 0 0% 100%;
 
@@ -32,29 +80,6 @@
     --border: 0 0% 18%;
     --input: 0 0% 18%;
     --ring: 18 100% 60%;
-
-    --radius: 0.75rem;
-
-    /* Custom Orange Variables */
-    --orange-primary: 18 100% 60%;
-    --orange-bright: 27 100% 63%;
-    --orange-dark: 14 85% 55%;
-    --orange-glow: 18 100% 60%;
-
-    /* Typography */
-    --font-display: 'Montserrat', sans-serif;
-    --font-serif: 'Instrument Serif', serif;
-    --font-body: 'Space Grotesk', sans-serif;
-
-    /* Shadows & Glows */
-    --shadow-glow: 0 0 60px hsla(18, 100%, 60%, 0.3);
-    --shadow-glow-sm: 0 0 30px hsla(18, 100%, 60%, 0.2);
-    --shadow-glow-lg: 0 0 100px hsla(18, 100%, 60%, 0.4);
-  }
-
-  .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 100%;
   }
 }
 

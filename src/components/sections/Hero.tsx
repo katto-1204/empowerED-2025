@@ -116,7 +116,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-[1.05] sm:leading-tight"
         >
           <span className="text-gradient-orange italic">EmpowerED</span>
           <br />
@@ -139,7 +139,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex justify-center gap-4 md:gap-8 mb-12"
+          className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-8 mb-10 sm:mb-12"
         >
           {[
             { value: timeLeft.days, label: "Days" },
@@ -147,16 +147,16 @@ const Hero = () => {
             { value: timeLeft.minutes, label: "Minutes" },
             { value: timeLeft.seconds, label: "Seconds" },
           ].map((item, index) => (
-            <div key={item.label} className="glass-card p-4 md:p-6 min-w-[80px] md:min-w-[100px]">
+            <div key={item.label} className="glass-card p-3 sm:p-4 md:p-6 min-w-[70px] sm:min-w-[80px] md:min-w-[100px]">
               <motion.div
                 key={item.value}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-3xl md:text-4xl font-bold text-primary"
+                className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary"
               >
                 {String(item.value).padStart(2, "0")}
               </motion.div>
-              <div className="text-xs md:text-sm text-muted-foreground uppercase tracking-wider mt-1">
+              <div className="text-[10px] sm:text-xs md:text-sm text-muted-foreground uppercase tracking-wider mt-1">
                 {item.label}
               </div>
             </div>
@@ -168,18 +168,18 @@ const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center"
         >
           <a
             href="#cta"
-            className="btn-magnetic px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold text-lg glow-orange hover:glow-orange-lg transition-all"
+            className="btn-magnetic px-6 sm:px-8 py-3 sm:py-4 bg-primary text-primary-foreground rounded-full font-semibold text-base sm:text-lg glow-orange hover:glow-orange-lg transition-all"
           >
             Join the Movement
           </a>
           <a
             href="/assets/EmpowerED-Advocacy-Campaign.pdf"
             download
-            className="btn-magnetic px-8 py-4 glass-card rounded-full font-semibold text-lg hover:bg-white/10 transition-all"
+            className="btn-magnetic px-6 sm:px-8 py-3 sm:py-4 glass-card rounded-full font-semibold text-base sm:text-lg hover:bg-white/10 transition-all"
           >
             Learn More
           </a>

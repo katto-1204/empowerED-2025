@@ -18,6 +18,9 @@ export default {
       },
     },
     extend: {
+      spacing: {
+        50: "12.5rem",
+      },
       fontFamily: {
         display: ['Montserrat', 'sans-serif'],
         serif: ['Instrument Serif', 'serif'],
